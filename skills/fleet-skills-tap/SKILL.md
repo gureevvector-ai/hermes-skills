@@ -82,6 +82,21 @@ gureevvector-ai. Без токена анонимный лимит GitHub API 60
 - Обновление: `hermes skills check` → `hermes skills update` (локально
   правленые пропускаются; `--force` перезаписать).
 
+## Замкнуть цикл: hub-install и дедуп
+
+- На каждом хосте: `hermes skills install gureevvector-ai/hermes-skills/skills/<name> --yes`
+  (15 скиллов; можно циклом). Ставит hub-копии в корень `~/.hermes/skills/<name>`,
+  дальше `hermes skills update` = аналог `git pull` перед задачей.
+- Сканер блокирует 4 скилла с python-скриптами (high-risk: subprocess, IP, pip):
+  `perp`, `second-opinion`, `fleet-file-publishing`, `fleet-skills-tap` — это
+  нормально, они остаются локальными копиями; для `fleet-*` (caution) возможен
+  `--force`, для `perp`/`second-opinion` (dangerous) не ставится даже с `--force`.
+- После hub-install старые локальные копии в папках категорий (`creative/<name>` и т.п.)
+  — дубликаты: удалять (`mv` в `~/work/removed-local-skills/`), только если
+  `diff -rq <hub-путь> <категория>/<name>` чист.
+- Хост без `hub-installed` не получает обновлений: общая правка в репо приходит
+  только через `hermes skills update` (или повторный install).
+
 ## Как обновить скилл в общем репо
 
 1. Правка локально (`skill_manage patch`), проверка на своём хосте.
