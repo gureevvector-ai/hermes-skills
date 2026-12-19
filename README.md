@@ -14,10 +14,27 @@ hermes skills tap list
 После этого скиллы репозитория видны в поиске и установке:
 
 ```bash
-hermes skills search perp --source github          # любое слово из имени/описания
-hermes skills search "" --source github --json     # все скиллы источника
+hermes skills search branded-social-posters --source github --limit 10 --json
 hermes skills install gureevvector-ai/hermes-skills/skills/perp
 ```
+
+Проверено на hermes-138 (gh auth, токен): поиск `--source github` — ~2 с, скилл
+из tap находится. Что важно знать:
+
+- Запрос — по уникальному слову из имени скилла. Общие слова (`poster`, `perp`,
+  `research`) тонут: Hermes опрашивает вместе с нашим все встроенные tap'ы
+  (anthropics/skills, NVIDIA/skills, K-Dense-AI/…), и их совпадения съедают
+  `--limit` раньше, чем дойдёт очередь до нашего репозитория.
+- Нужен GitHub-токен на хосте: `GITHUB_TOKEN` в `~/.hermes/.env` (fine-grained,
+  read-only по публичным репам) или `gh auth login`. Без токена анонимный лимит
+  API — 60 запросов/час, холодный перебор tap'ов в него не укладывается, и
+  `--source github` возвращает пусто (а запрос висит до 30-секундного
+  `overall_timeout`). С токеном — 5000/час.
+- Первый поиск после `tap add` может не успеть за 30 с (кэш tap'ов холодный) и
+  вернуть пусто — повторить через минуту: кэш (`~/.hermes/skills/.hub/index-cache`,
+  TTL 1 час) уже будет тёплым.
+- `hermes skills inspect gureevvector-ai/hermes-skills/skills/perp` работает и без
+  tap'а (проверено на hermes-138, 4 с); `install` берёт скилл по тому же identifier.
 
 Обновление установленных из tap скиллов:
 
