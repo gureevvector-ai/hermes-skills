@@ -20,6 +20,16 @@ running a Telegram channel ("пост и постер для канала с м�
 Render with Pillow to PNG. Do **not** reach for HTML+screenshot: it needs a
 headless browser that may not start, while Pillow needs nothing.
 
+When the order is an illustrated card carrying a long quoted text (a poem, a
+congratulation — «создай изображение по тексту и наложи текст, стиль любой»),
+a generated image with the text already on it is an accepted route: one request
+through the `perp` channel (Perplexity, strong model in Search mode) returns
+the whole card and keeps Cyrillic text legible. Download the returned URL,
+check sha256 against what the peer reported, and `vision_analyze` it line by
+line against the source before delivering — a dropped or reworded line shows
+up only when you read it back. Keep the Pillow layout below when the poster
+must match the brand palette or carry numbers.
+
 ## When to Use
 
 - "пост и постер для канала", "картинка к посту", "сделай обложку/карточку"
