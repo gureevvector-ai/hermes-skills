@@ -31,16 +31,16 @@ MAX_INCLUDE_CHARS = 30_000
 MAX_TOTAL_INCLUDE = 120_000
 
 
-def api_key() -> str:
+def api_key(cli_key: str = "") -> str:
+    if cli_key.strip():
+        return cli_key.strip()
     env = Path.home() / ".hermes" / ".env"
     if env.exists():
         for line in env.read_text(encoding="utf-8", errors="replace").splitlines():
             if line.startswith("OPENROUTER_API_KEY="):
                 return line.split("=", 1)[1].strip().strip('"').strip("'")
-    key = os.environ.get("OPENROUTER_API_KEY")
-    if not key:
-        sys.exit("ОШИБКА: нет OPENROUTER_API_KEY ни в ~/.hermes/.env, ни в окружении")
-    return key
+    sys.exit("ОШИБКА: нет ключа OpenRouter: передай --api-key или положи OPENROUTER_API_KEY в env-файл профиля")
+    return ""
 
 
 def build_prompt(brief: str, includes: list[Path]) -> str:
@@ -129,7 +129,8 @@ def main() -> int:
     ap.add_argument("--models", default=os.environ.get("SECOND_OPINION_MODELS", ""),
                     help="список моделей через запятую")
     ap.add_argument("--timeout", type=int, default=420)
-    ap.add_argument("--max-tokens", type=int, default=int(os.environ.get("SECOND_OPINION_MAX_TOKENS", "6000")))
+    ap.add_argument("--max-tokens", type=int, default=int(os.environ.get("SECOND_OPINION_MAX_OUT", "6000")))
+    ap.add_argument("--api-key", default="", help="ключ OpenRouter (иначе берётся из env-файла профиля)")
     a = ap.parse_args()
 
     brief = Path(a.brief).read_text(encoding="utf-8")
@@ -148,7 +149,7 @@ def main() -> int:
     (out / "brief.md").write_text(brief, encoding="utf-8")
     (out / "prompt.md").write_text(prompt, encoding="utf-8")
 
-    key = api_key()
+    key = api_key(a.api_key)
     with ThreadPoolExecutor(max_workers=len(models)) as pool:
         results = list(pool.map(lambda m: ask(m, prompt, key, a.timeout, a.max_tokens), models))
 

@@ -16,10 +16,10 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-CDP = os.environ.get("PERP_CDP", "http://127.0.0.1:9223")
+CDP = os.environ.get("PERP_CDP", "http://localhost:9223")
 MODEL = os.environ.get("MODEL", "Claude Fable 5.2")
 OUT_DIR = Path(os.environ.get("PERP_OUT_DIR", "/tmp"))
-SPINNERS = ("\u280f", "\u28bc", "\u280b", "\u2819", "\u2834", "\u283c")
+SPINNERS = ("⠏", "⢼", "⠋", "⠙", "⠴", "⠼")
 
 
 def page_of(ctx):

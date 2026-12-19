@@ -32,10 +32,10 @@ metadata:
 
 ## Архитектура (инстанс на 193.227.240.67)
 
-- Chromium (playwright-сборка) на Xvfb `:7`, CDP на `127.0.0.1:9223` (порт 9222
+- Chromium (playwright-сборка) на Xvfb `:7`, CDP на `localhost:9223` (порт 9222
   занят ZCode), профиль `/home/hermes/perp/profile`, работает как systemd-юнит
   `perp-browser.service` (User=hermes, `--no-sandbox`). Видимый для владельца
-  вход — x11vnc → websockify → noVNC на `127.0.0.1:6080` → nginx
+  вход — x11vnc → websockify → noVNC на `localhost:6080` → nginx
   `https://gureevvector.ru/novnc/` под Basic-auth (файл паролей
   `/etc/nginx/.htpasswd-gv-files`, логин/пароль знает владелец).
 - Управление: агент ходит по SSH на web-хост и гоняет
@@ -51,7 +51,7 @@ metadata:
 
 С хоста-оркестратора SSH на `gureev-vector.ru` может быть закрыт (`Permission denied
 (publickey,password)`), а браузер perp живёт на том же хосте — его обслуживает A2A-пир
-`hermes-193` (`127.0.0.1:9904`). Тогда perp гоняется не через SSH, а сообщением пиру:
+`hermes-193` (`localhost:9904`). Тогда perp гоняется не через SSH, а сообщением пиру:
 
 ```
 python3 scripts/a2a_send.py hermes-193 "Задача: один research-запрос через perp ..." 600
@@ -80,7 +80,7 @@ python3 scripts/a2a_send.py hermes-193 "Задача: один research-запр
 3. Сверить `sha256sum` `SKILL.md` и `scripts/perp_ask.py` с исходными.
 4. Браузер остаётся на web-хосте. С нового узла запускать скрипт только через SSH:
    `ssh gureev-vector.ru 'cd ~/perp && ./venv/bin/python3 perp_ask.py --help'`.
-5. Проверить CDP: `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9223/json/version`
+5. Проверить CDP: `curl -s -o /dev/null -w '%{http_code}' http://localhost:9223/json/version`
    должен вернуть `200`.
 
 Не переносить профиль Chromium и не копировать куки: вход остаётся на web-хосте, а на новом узле
@@ -103,7 +103,7 @@ Max не публикует поштучный лимит запросов на 
    с нового члена парка это ожидаемо. `accept-new` на инфраструктурном хосте не делать — взять
    отпечаток у владельца или с консоли хоста, сверить и только потом добавить в known_hosts.
    Пока отпечаток не подтверждён — стоп и сообщение, что канал с этого узла недоступен.
-2. **CDP:** `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9223/json/version` → `200`.
+2. **CDP:** `curl -s -o /dev/null -w '%{http_code}' http://localhost:9223/json/version` → `200`.
 3. **Сессия и режим:** во вкладке есть `div[contenteditable='true']`, нет кнопок `Log in`/`Войти`,
    в композере выбран нужный режим (для research — **Search**) и нужная модель (см. «Модели и режим»).
 
@@ -209,12 +209,12 @@ Max не публикует поштучный лимит запросов на 
 - **Xvfb :7 занят, а не :99** (у antigravity), CDP только loopback, noVNC
   только за nginx+Basic-auth — наружу порты 5900/6080/9222 не открывать.
 - **Chromium — playwright-сборка**, а не apt (snap-ловушка): ставить
-  `python3 -m venv /home/hermes/perp/venv && pip install playwright &&
+  `python3 -m venv /home/hermes/perp/venv && pip install "playwright==1.56.0" &&
   PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright playwright install chromium`,
   бинарь `/opt/ms-playwright/chromium-*/chrome-linux64/chrome`; юнит запускает
-  тот же бинарь. Нужны `playwright install-deps chromium` (apt-библиотеки) и
-  `chmod 4755 chrome_sandbox`; на Ubuntu 23.10+ AppArmor режет userns — без
-  `--no-sandbox` chromium падает с «No usable sandbox!» (TRAP).
+  тот же бинарь. Нужны `playwright install-deps chromium` (apt-библиотеки); бит suid на
+  `chrome_sandbox` не нужен — юнит запускает chromium с `--no-sandbox`
+  (на Ubuntu 23.10+ AppArmor режет userns, без флага «No usable sandbox!» — TRAP).
 - `python3 -m venv` на хосте требует `apt install python3.14-venv` (ensurepip
   отсутствует в базовой поставке).
 - Сессия может вывалиться в логин после недель простоя или смены IP — первым

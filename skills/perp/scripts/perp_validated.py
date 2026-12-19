@@ -39,7 +39,13 @@ VALIDATION_PROMPT = """Проверь ответ ниже как фактчек�
 
 
 def run(model: str, question_file: Path) -> int:
-    env = {**os.environ, "MODEL": model, "PERP_OUT_DIR": str(OUT_DIR)}
+    env = {
+        "PATH": os.environ.get("PATH", ""),
+        "HOME": os.environ.get("HOME", ""),
+        "LANG": os.environ.get("LANG", "C.UTF-8"),
+        "MODEL": model,
+        "PERP_OUT_DIR": str(OUT_DIR),
+    }
     r = subprocess.run([sys.executable, str(ASK), str(question_file)], env=env)
     return r.returncode
 

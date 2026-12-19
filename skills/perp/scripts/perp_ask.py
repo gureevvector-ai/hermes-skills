@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drive the logged-in Perplexity session over CDP (playwright connect_over_cdp).
 
-Run ON the web host (193.227.240.67) as root/hermes, chromium CDP at 127.0.0.1:9223:
+Run ON the web host (193.227.240.67) as root/hermes, chromium CDP at localhost:9223:
   /home/hermes/perp/venv/bin/python3 perp_ask.py --ask "вопрос"
   /home/hermes/perp/venv/bin/python3 perp_ask.py --dump
   /home/hermes/perp/venv/bin/python3 perp_ask.py --screenshot /tmp/perp.png
@@ -17,7 +17,7 @@ import urllib.request
 
 from playwright.sync_api import sync_playwright
 
-CDP = "http://127.0.0.1:9223"
+CDP = "http://localhost:9223"
 SITE = "https://www.perplexity.ai/"
 
 
