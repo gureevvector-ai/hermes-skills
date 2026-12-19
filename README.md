@@ -35,6 +35,10 @@ hermes skills install gureevvector-ai/hermes-skills/skills/perp
   TTL 1 час) уже будет тёплым.
 - `hermes skills inspect gureevvector-ai/hermes-skills/skills/perp` работает и без
   tap'а (проверено на hermes-138, 4 с); `install` берёт скилл по тому же identifier.
+- Если `--source github` всё же пуст: кэш листингов tap'ов (`~/.hermes/skills/.hub/index-cache`,
+  TTL 1 час) протух — полный перебор встроенных tap'ов идёт ~6 мин и не влезает в
+  30-секундный `overall_timeout`. Один раз прогреть кэш скриптом `scripts/warm_taps.py`
+  из навыка `fleet-skills-tap` (запускать с `GITHUB_TOKEN` в окружении), затем повторить поиск.
 
 Обновление установленных из tap скиллов:
 
