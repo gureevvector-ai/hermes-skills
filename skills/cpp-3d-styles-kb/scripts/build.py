@@ -593,6 +593,7 @@ def write_ontology(meta, per_kind):
 def main():
     if not (LIB / "recipes").is_dir():
         raise SystemExit(f"Repo not found at {REPO}")
+    KB.mkdir(parents=True, exist_ok=True)
     styles = load_styles()
     per_kind = build_facets(styles)
     build_units(styles)
