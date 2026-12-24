@@ -218,8 +218,8 @@ by the numeric `-100…` id answers `chat not found` and `getChatMember`
 answers `member list is inaccessible` — that is not an outage, that bot is
 simply not a channel admin.
 2. If this host's bot is not the admin, do not ask the owner to add it:
-broadcast one read-only question to the fleet (`scripts/a2a_broadcast.py`
-from `fleet-file-publishing`): getMe + getChatMember per bot. One peer will
+broadcast one read-only question to the fleet (`a2a_broadcast.py`
+from the `fleet-file-publishing` skill): getMe + getChatMember per bot. One peer will
 report `administrator` and `can_post_messages: true` — the post goes out as
 that peer's SendMessage task, with the caption copied verbatim between
 markers and a request for `message_id` back. На этом парке проверено: админ канала

@@ -57,8 +57,9 @@ python3 "$KBQ" stats
 2. `kb.py show N` → `entry.start` (файл:строка) и `unit` (папка C++).
 3. Код: `python3 ~/cpp3d/styles.py code N` и `extract N ./study` (читает `library/recipes` и
    `library/source`; **номер стиля ≠ папка исходника**: 503 → `source/126c`, 113 → `source/67`).
-4. Рендер и подводные камни — в скилле `code-rendered-animation` (его файл
-   `references/cpp-3d-styles.md` и `scripts/render_cpp_style.sh`).
+4. Рендер и подводные камни — в скилле `code-rendered-animation` (его файлы
+   `skills/code-rendered-animation/references/cpp-3d-styles.md` и
+   `skills/code-rendered-animation/scripts/render_cpp_style.sh`).
 
 ## Подводные камни
 

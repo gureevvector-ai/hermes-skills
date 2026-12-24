@@ -44,8 +44,9 @@ metadata:
 
 1. `git clone --depth 1 https://github.com/petergpt/cpp-3d-styles.git ~/cpp3d` (≈134 МБ).
 2. **Найти исходник по номеру стиля через библиотеку, а не по имени папки:**
-   `cd skills/code-to-video-cpp && python3 scripts/styles.py code 113` → `src/67/main.cpp:5`
-   и `python3 scripts/styles.py extract 113 ./study`. Номер рецепта и папка в
+   `python3 ~/cpp3d/skills/code-to-video-cpp/scripts/styles.py code 113` → `src/67/main.cpp:5`
+   и `python3 ~/cpp3d/skills/code-to-video-cpp/scripts/styles.py extract 113 ./study`.
+   (Скрипт `styles.py` лежит в подпапке репозитория `~/cpp3d`.) Номер рецепта и папка в
    `library/source/` не совпадают (113 → `src/67`), поэтому прямой запуск
    `library/source/113` рендерит чужую сцену.
 3. Сборка: `build.sh` зовёт `clang++`. Если clang нет, заменить на `g++`
