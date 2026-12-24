@@ -71,6 +71,7 @@ hermes skills update       # обновить все (локально прав�
 | `tech-claim-verification` | research | Проверка техноанонса по первоисточнику |
 | `verify` | software-development | Доказать результат до слова «готово»: критерий, проверка, чтение назад, границы вывода |
 | `skills-repo-audit` | autonomous-ai-agents | Регламентный аудит этого репозитория: структура, ссылки, секреты, синтаксис |
+| `fleet-duty-officer` | autonomous-ai-agents | Цифровой дежурный: сбор аномалий cron (duty_collect.py) + разбор по изменению |
 
 Встроенные скиллы Hermes (~39 шт.) сюда не дублируются — они приезжают с Hermes.
 `infra-defense` в публичный репозиторий не входит: в нём карта IP и портов парка.
