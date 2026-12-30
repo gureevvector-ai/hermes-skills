@@ -77,44 +77,22 @@ curl -sL https://<site>/static/styles.css | grep -o '#[0-9a-fA-F]\{6\}' | sort |
 Use the two or three most frequent real colors (background, ink, accent). If the
 site is unreachable, ask once — do not invent a palette and then restyle.
 
-### Эталон брендбука GUREEV VECTOR v3.1.1
+### GUREEV VECTOR · постеры и обложки
 
-Сайт может отдать 403 — тогда палитра берётся не с сайта, а из `tokens.json`
-эталона. На этом хосте эталона нет: он лежит у пира `hermes-193` в
-`/home/hermes/etalon/GUREEV_VECTOR_ETALON_v3.1.1/v3.1.1/`. Запросить файлы через
-A2A (процедура — `fleet-file-publishing`) и сверить sha256 до использования:
+Для новых макетов GUREEV VECTOR применяйте брендбук 101.0. Правила этого раздела относятся только к GUREEV VECTOR.
 
-- `GUREEV_VECTOR_v3.1.1_tokens.json` (3 626 Б, sha `0e18b960…e9e3a707`):
-  `brand.graphite #26343D`, `brand.teal #08B8CC`, `teal.ui #079CAD`,
-  `teal.text #057C8A`, `teal.strong #045C66`, `text.secondary #5E6B75`,
-  `border.input #7D8B96`, `border.decor #D7DEE3`, `bg.base #FFFFFF`,
-  `bg.subtle #F2F5F7`; шрифты Inter + JetBrains Mono, веса 700/400.
-- `GUREEV_VECTOR_v3.1.1_MASTER.svg` (15 498 Б, viewBox `0 0 2172 724`,
-  sha `f0ca7324…7e28b54`): два пути — графит `#26343D` (иконка + буквы,
-  17 подобъектов) и бирюза `#08B8CC` (9 подобъектов).
-- `GUREEV_VECTOR_v3.1.1_ICON_SQUARE.svg` (5 384 Б, sha `5ce33c70…11d057`),
-  моно-версии и PNG 32/48/64/180/192/512, favicon.ico.
-
-Не использовать старые HEX и системные шрифты: правило брендбука требует только
-токены `tokens.json`, Inter и JetBrains Mono, `ICON_SQUARE` 32 px в шапке,
-`MASTER` 232 px в теле; готовую страницу проверяют `check-brand-page.py` на
-ноль расхождений. Для анимации логотипа из MASTER.svg — навык
-`code-rendered-animation`, тема `lottie-svg-logo`.
+- Начинайте с задачи автора. В примере совместной работы покажите исходный замысел, предложение ИИ и решение человека. Уточните у автора, что он проверил и что изменил.
+- Сохраняйте полное название GUREEV VECTOR или ГУРЕЕВ ВЕКТОР. Слоган набирайте отдельно от логотипа. Учебные примеры и реконструкции помечайте явно.
+- Используйте проверенный исходный MASTER.svg на светлом фоне и готовую белую версию на графитовом. Не меняйте геометрию, пропорции и цвета. Оставляйте с каждой стороны свободное поле не меньше высоты буквы G в словесной части знака.
+- Основной текст — Inter, коды и числовые подписи — JetBrains Mono. Графит `#26343D`, акцент `#08B8CC`, ссылки на белом фоне `#057C8A`, фон `#FFFFFF` или `#F2F5F7`. Проверяйте контраст.
+- Для статичного постера берите полный кадр GV_41 без обрезки крайних пластин. В ролике движутся пластины, логотип неподвижен. Проиграйте 4,8 секунды один раз, оставьте повтор зрителю. При сокращении движения покажите статичный кадр.
+- До публикации дайте автору проверить итоговый макет, текст и канал.
 
 ## 2. Fonts: download, do not assume
 
-Minimal Linux images ship without any TTF. On this host the brand TTFs (Inter and
-JetBrains Mono, variable, Cyrillic present) already exist — take them from here
-instead of downloading:
+Use the approved font files for this brand and check that each one loads and has the required glyphs. For GUREEV VECTOR, use Inter and JetBrains Mono with Cyrillic support. The following alternatives are for other brands only.
 
-- `/home/hermes/lottie-skill/src/assets/fonts/Inter-VariableFont_opsz,wght.ttf`
-- `/home/hermes/lottie-skill/src/assets/fonts/JetBrainsMono-VariableFont.ttf`
-
-`~/work/fonts` Manrope/IBMPlex files are 14-byte ASCII stubs (only Montserrat and
-PT Sans there are real) — `ls -l` any candidate before trusting it; a real TTF is
-hundreds of kilobytes.
-
-Otherwise pull from `google/fonts`. A variable font opens at its lightest axis, so
+A variable font opens at its lightest axis, so
 the weight must be pinned — but a font can carry **several axes**: Inter has
 `opsz` (14–32) then `wght` (100–900), and `set_variation_by_axes([800])` writes
 800 into `opsz` (clamped to 32) while `wght` stays 400: headlines come out
@@ -141,7 +119,7 @@ suddenly fails on a missing TTF is a cache miss, not a layout bug — re-fetch a
 re-run instead of touching geometry:
 
 ```bash
-F=~/.hermes/cache/scratch/fonts; mkdir -p "$F"
+F=./fonts; mkdir -p "$F"
 curl -sL -o "$F/Manrope.ttf" 'https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf'
 curl -sL -o "$F/JetBrainsMono.ttf" 'https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf'
 ```
@@ -209,35 +187,7 @@ fenced block, nothing else in between. Optionally save the pair to a folder
 
 ## 7. Publishing to the channel
 
-"Публикуй" means: send photo + caption and prove it is live.
-
-1. Check the bot that lives on THIS host: `getMe`, then `getChatMember` for
-the channel (look at `status` and `can_post_messages`). Telegram resolves
-`getChat` by @username even for a bot that is not a member, while `getChat`
-by the numeric `-100…` id answers `chat not found` and `getChatMember`
-answers `member list is inaccessible` — that is not an outage, that bot is
-simply not a channel admin.
-2. If this host's bot is not the admin, do not ask the owner to add it:
-broadcast one read-only question to the fleet (`a2a_broadcast.py`
-from the `fleet-file-publishing` skill): getMe + getChatMember per bot. One peer will
-report `administrator` and `can_post_messages: true` — the post goes out as
-that peer's SendMessage task, with the caption copied verbatim between
-markers and a request for `message_id` back. На этом парке проверено: админ канала
-@gureevvector_orkestrator — бот @GUREEV_VECTOR_HERMES_BOT на `hermes-193`, у бота 185 прав
-публикации нет; начинать с 193, а веерный опрос задавать, только если он больше не админ.
-3. Getting the image to that peer: do not base64-chunk a ~150 KB PNG over
-A2A. Upload the poster to a temporary file host (`curl -F file=@poster.png
-https://<host>`), verify with curl that the URL returns `image/png` and the
-exact byte size, then hand that URL to the peer for `sendPhoto(photo=<url>,
-caption=<text>)` — Telegram downloads it itself. Temp hosts change: some
-answer with an HTML page, or redirect `/dl/…` to a page instead of the file;
-grep the page for the direct link and retest with curl before handing it
-over. For a plain-text caption (bullets, `—`, `$`) send without `parse_mode`
-so nothing needs escaping.
-4. After the peer returns `message_id`, verify yourself from this host:
-`https://t.me/s/<channel>` contains the opening words of the caption and
-`tgme_widget_message_photo_wrap`, then give the owner
-`https://t.me/<channel>/<id>`.
+Give the author the PNG and caption for review. Publish only after they have approved the content and destination. Use the approved publishing account and the selected channel. Check the published caption and image, then return the link. If you cannot verify the destination or permissions, keep the draft private.
 
 ## Pitfalls
 
@@ -256,9 +206,6 @@ so nothing needs escaping.
   count). Count the copy with tags stripped before sending, trim wording to fit,
   and send via `sendPhoto` with `parse_mode=HTML`. Never split the text across a
   photo caption and a second message unless the user asks.
-- Publish only when the bot is an admin with `can_post_messages`; verify a real
-  post by fetching `https://t.me/s/<channel>` and finding the message id, not just
-  from a successful API response.
 - A highlighted character needs a tight rectangle sized from `textlength`, not a
   fixed width offset by eye.
 - Save the generator as a script file and iterate on it; rebuilding the layout
